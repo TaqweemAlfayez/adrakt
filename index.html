@@ -21,9 +21,9 @@ footer{background:#04382a;color:#f5eeda;text-align:center;padding:22px;font-size
 footer a{color:#e9c979}
 h1,h2{font-family:Amiri,serif;font-weight:700}</style><meta name="keywords" content="تقويم,تقويم الفايز,تحويل التاريخ,حساب الأيام بين تاريخين,حساب العمر,تقويم هجين,هجري ميلادي"></head><body>
 <header><img src="header.png" alt="أدركت — دراسات قرآنية"></header>
-<button onclick="document.getElementById('side').style.right='0'" style="position:fixed;top:calc(100vw/3 + 10px);right:14px;z-index:9;background:#04382a;color:#f5eeda;border:1px solid #c4933f;border-radius:12px;font-size:24px;padding:6px 14px;cursor:pointer">☰</button>
+<button onclick="var e=document.getElementById('side');if(document.documentElement.dir==='ltr'){e.style.left='0'}else{e.style.right='0'}" style="position:fixed;top:calc(100vw/3 + 10px);right:14px;z-index:9;background:#04382a;color:#f5eeda;border:1px solid #c4933f;border-radius:12px;font-size:24px;padding:6px 14px;cursor:pointer">☰</button>
 <aside id="side" style="position:fixed;top:0;right:-280px;width:260px;height:100%;background:#04382a;z-index:10;transition:.3s;padding:60px 24px">
-<button onclick="document.getElementById('side').style.right='-280px'" style="position:absolute;top:12px;left:14px;background:none;border:none;color:#f5eeda;font-size:26px;cursor:pointer">✕</button>
+<button onclick="var e=document.getElementById('side');e.style.right='-280px';e.style.left='-280px'" style="position:absolute;top:12px;left:14px;background:none;border:none;color:#f5eeda;font-size:26px;cursor:pointer">✕</button>
 <a href="#about" style="display:block;color:#f5eeda;text-decoration:none;font-size:22px;margin:18px 0">عن المنصة</a>
 <a href="#works" style="display:block;color:#f5eeda;text-decoration:none;font-size:22px;margin:18px 0">الأعمال</a>
 <a href="taqweem-alfayez.html" style="display:block;color:#f5eeda;text-decoration:none;font-size:22px;margin:18px 0">تقويم الفايز</a>
@@ -54,4 +54,35 @@ h1,h2{font-family:Amiri,serif;font-weight:700}</style><meta name="keywords" cont
 </div>
 </main>
 <footer id="contact">للتواصل: <a href="mailto:adraktplatform@gmail.com">adraktplatform@gmail.com</a> · <a href="tel:+966510603310" dir="ltr">+966510603310</a><br>© منصة أدركت — محمد بن يحيى فايز</footer>
+<button id="langBtn" type="button" aria-label="Language / اللغة" style="position:fixed;top:calc(100vw/3 + 10px);left:14px;z-index:9;background:#04382a;color:#f5eeda;border:1px solid #c4933f;border-radius:12px;font-size:18px;padding:8px 16px;cursor:pointer;font-family:inherit">English</button>
+<script>
+(function(){
+var EN={"منصة أدركت — دراسات قرآنية | محمد بن يحيى فايز": "Adrakt Platform — Qur'anic Studies | Mohammed bin Yahya Fayez", "عن المنصة": "About the Platform", "الأعمال": "Works", "تقويم الفايز": "Taqweem Al-Fayez", "المنصات": "Platforms", "تواصل": "Contact", "منصة أدركت... دراسات قرآنية": "Adrakt Platform... Qur'anic Studies", "دراسات قرآنية معاصرة على نهج الترتيل والتدبر": "Contemporary Qur'anic studies through measured recitation and reflection", "أدركت منصة بحثية لمحمد بن يحيى فايز، تقوم على استقراء القرآن الكريم في ألفاظه وجذوره وجغرافيته وكونياته، وعلى نقد الموروث الاستشراقي بميزان النص نفسه. من أعمالها دراسة الجذر «ج ن ن» في كتاب «مُحْتَجِبُون»، ودولة سليمان في «فهم يُوزَعُون»، وهندسة العلاقات في «مثابةً للناس»، و«تقويم الفايز» الهجين الشمسي القمري.": "Adrakt is a research platform by Mohammed bin Yahya Fayez, founded on an inductive reading of the Qur'an in its words, roots, geography and cosmology, and on critiquing the orientalist inheritance by the measure of the text itself. Its works include the study of the root j-n-n in the book Muhtajibun, Solomon's state in Fahm Yuwaza'un, the engineering of relationships in Mathabatan lil-Nas, and the hybrid solar-lunar Taqweem Al-Fayez calendar.", "تقويم هجين شمسي قمري ثابت يثبّت الشهور في مواسمها بدورة 334 سنة، مقارن بالميلادي والهجري أم القرى، مع صلوات وقبلة وبوصلة وطقس. مجاني لأندرويد وآيفون.": "A fixed hybrid solar-lunar calendar that anchors the months in their seasons through a 334-year cycle, shown alongside the Gregorian and Umm al-Qura Hijri calendars, with prayer times, qibla, compass and weather. Free for Android and iPhone.", "افتح صفحة التقويم": "Open the calendar page", "مُحْتَجِبُون": "Muhtajibun (The Veiled Ones)", "الجِنّ والجانّ والجِنّة في القرآن الكريم: دراسة استقرائية في الجذر «ج ن ن» ومشتقاته ومواضعه كلها.": "The jinn, the jann and the jinnah in the Qur'an: an inductive study of the root j-n-n, its derivatives and all of its occurrences.", "فهم يُوزَعُون": "Fahm Yuwaza'un (They Are Marshalled)", "نشوء دولة سليمان وإدارتها وزوالها، قراءة في النص القرآني بمواضيع الدولة لا بسياق السور.": "The rise, administration and fall of Solomon's state: a reading of the Qur'anic text organised by the themes of the state, not by the sequence of the surahs.", "مثابةً للناس": "Mathabatan lil-Nas (A Resort for Mankind)", "هندسة العلاقات: دراسة استقرائية في القرآن الكريم على ضوء الجذر اللغوي «ب ي ت».": "The engineering of relationships: an inductive study of the Qur'an in light of the linguistic root b-y-t.", "خارطة الإنسان في القرآن": "The Map of Man in the Qur'an", "يقرأ الكتاب تسميات الإنسان المختلفة في القرآن الكريم، ويحدد نطاق عمل كل تسمية ومقصودها: بشر وإنس وإنسان وناس وأناس وأناسي ومرء وامرؤ وبني آدم، فلا تتداخل ولا يحل بعضها محل بعض، وتتكامل منها صورة الإنسان في النص.": "This book reads the Qur'an's different names for man and defines the scope and intent of each: bashar, ins, insan, nas, unas, anasi, mar', imru' and Banu Adam, so that they do not overlap or replace one another, and together form the complete picture of man in the text.", "من المسجد الحرام إلى المسجد الأقصى": "From the Sacred Mosque to the Farthest Mosque", "قراءة جديدة في ضوء النص القرآني تعيد النظر في مسلّمتين استقرتا في الوجدان: المسجد الحرام والمسجد الأقصى. ليست دعوة لنسف الركائز، بل لإعمال العقل والتدبر والتحرر من سلطة المألوف، والعودة إلى كتاب الله منبعه الأول لاستقراء دلالاته ومعانيه الأصيلة.": "A new reading in light of the Qur'anic text that reconsiders two settled assumptions: the Sacred Mosque and the Farthest Mosque. It is not a call to demolish foundations, but to exercise reason and reflection, break free from the authority of the familiar, and return to the Book of God as the first source for its authentic meanings.", "ديار نوح عليه السلام": "The Land of Noah, Peace Be Upon Him", "تأصيل الجغرافيا القرآنية: موسوعة تعيد قراءة فجر التاريخ الإنساني والنبوي من النص القرآني، وتربط مسرح الاستخلاف الأول بحوض حضاري واحد في جنوب شبه الجزيرة العربية، من أرخبيل سقطرى إلى المهرة وظفار وحضرموت واليمن الكبرى، بميزان اللسان العربي وعلوم الأرض.": "Grounding Qur'anic geography: an encyclopedia that rereads the dawn of human and prophetic history from the Qur'anic text, linking the theatre of the first succession to a single civilisational basin in southern Arabia, from the Socotra archipelago to al-Mahra, Dhofar, Hadhramawt and Greater Yemen, measured by the Arabic tongue and the earth sciences.", "للتواصل:": "Contact:", "© منصة أدركت — محمد بن يحيى فايز": "© Adrakt Platform — Mohammed bin Yahya Fayez", "أدركت — دراسات قرآنية": "Adrakt — Qur'anic Studies"};
+var META={"description_ar": "منصة أدركت للدراسات القرآنية: أبحاث في اللسانيات القرآنية والجغرافيا والتقويم الهجين الشمسي القمري، لمحمد بن يحيى فايز.", "description_en": "Adrakt Platform for Qur'anic studies: research in Qur'anic linguistics, geography and the hybrid solar-lunar calendar, by Mohammed bin Yahya Fayez."};
+var nodes=[];
+function collect(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;
+  while(n=w.nextNode()){var t=n.nodeValue.trim();if(EN[t])nodes.push([n,t]);}
+}
+function apply(lang){
+  var en=lang==='en';
+  document.documentElement.lang=en?'en':'ar';
+  document.documentElement.dir=en?'ltr':'rtl';
+  nodes.forEach(function(p){p[0].nodeValue=en?EN[p[1]]:p[1];});
+  document.title=en?EN[document.title]||document.title:(Object.keys(EN).find(function(k){return EN[k]===document.title;})||document.title);
+  var m=document.querySelector('meta[name="description"]');if(m)m.content=en?META.description_en:META.description_ar;
+  document.querySelectorAll('img[alt]').forEach(function(i){if(!i.dataset.arAlt)i.dataset.arAlt=i.alt;i.alt=en?(EN[i.dataset.arAlt]||i.dataset.arAlt):i.dataset.arAlt;});
+  var b=document.getElementById('langBtn');b.textContent=en?'العربية':'English';
+  var side=document.getElementById('side');
+  if(side){side.style.right=en?'auto':'-280px';side.style.left=en?'-280px':'auto';}
+  try{localStorage.setItem('adrakt-lang',lang);}catch(e){}
+}
+collect();
+var saved='ar';try{saved=localStorage.getItem('adrakt-lang')||'ar';}catch(e){}
+apply(saved==='en'?'en':'ar');
+document.getElementById('langBtn').addEventListener('click',function(){
+  apply(document.documentElement.lang==='en'?'ar':'en');
+});
+})();
+</script>
 </body></html>

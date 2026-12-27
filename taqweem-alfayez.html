@@ -15,4 +15,35 @@
 <p>يقدم التطبيق التاريخ بالأيام في تقويم الفايز والميلادي والهجري أم القرى معًا، وموسوعة مقارنة بمئة تقويم، وأوقات الصلوات والشروق والغروب، وبوصلة قبلة حية، وطقسًا وتنبيهات وأذانًا. مجاني، دون حساب ودون إعلانات.</p>
 <p><a class="btn" href="/">افتح تقويم الفايز</a> <a class="btn" href="/taqweem-alfayez.apk">نزّل تطبيق أندرويد</a></p>
 <p>آيفون: افتح <a href="/">رابط التطبيق</a> في سفاري ثم اختر «إضافة إلى الشاشة الرئيسية».</p>
-</main></body></html>
+</main><button id="langBtn" type="button" aria-label="Language / اللغة" style="position:fixed;top:14px;left:14px;z-index:9;background:#f5c451;color:#07302d;border:none;border-radius:10px;font-size:16px;font-weight:bold;padding:8px 16px;cursor:pointer">English</button>
+<script>
+(function(){
+var EN={"تقويم الفايز — التقويم الهجين الشمسي القمري | محمد بن يحيى فايز": "Taqweem Al-Fayez — The Hybrid Solar-Lunar Calendar | Mohammed bin Yahya Fayez", "تقويم الفايز": "Taqweem Al-Fayez", "تقويم هجين يجمع الشمس والقمر في نظام واحد ثابت لا يتغير من سنة إلى أخرى، من وضع": "is a hybrid calendar joining sun and moon in one fixed system that does not change from year to year, devised by", "محمد بن يحيى فايز": "Mohammed bin Yahya Fayez", ". دورة كبرى ثابتة من 334 سنة تضم 4131 شهرًا تثبّت الشهور في مواسمها على مدى آلاف السنين، وغرّة كل شهر بالاقتران قبل غروب مكة أو في لحظته مع غروب القمر بعد الشمس فيدخل الشهر تلك الليلة.": ". A fixed great cycle of 334 years comprising 4,131 months anchors the months in their seasons over thousands of years, and each month begins with the conjunction before or at Mecca sunset, with the moon setting after the sun, so the month enters that night.", "الأشهر الحرم فيه صفر أول وصفر ثاني وربيع أول وربيع ثاني، وهي أشهر منع الصيد تضم الربيع كاملًا في قلبها، ورمضان فيه قريب من الاعتدال الخريفي، وشهور الكبس محرم ورجب مضر ورجب ربيعة بترتيب ثابت.": "Its sacred months are Safar I, Safar II, Rabi' I and Rabi' II, the months of the hunting ban embracing the whole of spring at their heart; Ramadan falls near the autumnal equinox, and the intercalary months are Muharram, Rajab Mudar and Rajab Rabi'a in a fixed order.", "يقدم التطبيق التاريخ بالأيام في تقويم الفايز والميلادي والهجري أم القرى معًا، وموسوعة مقارنة بمئة تقويم، وأوقات الصلوات والشروق والغروب، وبوصلة قبلة حية، وطقسًا وتنبيهات وأذانًا. مجاني، دون حساب ودون إعلانات.": "The app shows the date in Taqweem Al-Fayez, Gregorian and Umm al-Qura Hijri together, with a comparative encyclopedia of one hundred calendars, prayer, sunrise and sunset times, a live qibla compass, weather, alerts and adhan. Free, with no account and no ads.", "افتح تقويم الفايز": "Open Taqweem Al-Fayez", "نزّل تطبيق أندرويد": "Download the Android app", "آيفون: افتح": "iPhone: open", "رابط التطبيق": "the app link", "في سفاري ثم اختر «إضافة إلى الشاشة الرئيسية».": "in Safari, then choose “Add to Home Screen”."};
+var META={"description_ar": "تقويم الفايز تقويم هجين شمسي قمري ثابت من وضع محمد بن يحيى فايز، يثبّت الشهور في مواسمها بدورة 334 سنة، مقارن بالميلادي والهجري أم القرى، مع صلوات وقبلة وبوصلة وطقس. تطبيق مجاني لأندرويد وآيفون.", "description_en": "Taqweem Al-Fayez is a fixed hybrid solar-lunar calendar by Mohammed bin Yahya Fayez, anchoring the months in their seasons through a 334-year cycle, alongside the Gregorian and Umm al-Qura Hijri calendars, with prayer times, qibla, compass and weather. A free app for Android and iPhone."};
+var nodes=[];
+function collect(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;
+  while(n=w.nextNode()){var t=n.nodeValue.trim();if(EN[t])nodes.push([n,t]);}
+}
+function apply(lang){
+  var en=lang==='en';
+  document.documentElement.lang=en?'en':'ar';
+  document.documentElement.dir=en?'ltr':'rtl';
+  nodes.forEach(function(p){p[0].nodeValue=en?EN[p[1]]:p[1];});
+  document.title=en?EN[document.title]||document.title:(Object.keys(EN).find(function(k){return EN[k]===document.title;})||document.title);
+  var m=document.querySelector('meta[name="description"]');if(m)m.content=en?META.description_en:META.description_ar;
+  document.querySelectorAll('img[alt]').forEach(function(i){if(!i.dataset.arAlt)i.dataset.arAlt=i.alt;i.alt=en?(EN[i.dataset.arAlt]||i.dataset.arAlt):i.dataset.arAlt;});
+  var b=document.getElementById('langBtn');b.textContent=en?'العربية':'English';
+  var side=document.getElementById('side');
+  if(side){side.style.right=en?'auto':'';side.style.left=en?'-280px':'';}
+  try{localStorage.setItem('adrakt-lang',lang);}catch(e){}
+}
+collect();
+var saved='ar';try{saved=localStorage.getItem('adrakt-lang')||'ar';}catch(e){}
+apply(saved==='en'?'en':'ar');
+document.getElementById('langBtn').addEventListener('click',function(){
+  apply(document.documentElement.lang==='en'?'ar':'en');
+});
+})();
+</script>
+</body></html>
