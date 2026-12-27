@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://taqweemalfayez.github.io/adrakt/sitemap.xml
